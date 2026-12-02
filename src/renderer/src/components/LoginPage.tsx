@@ -44,14 +44,22 @@ export function LoginPage({ storeSettings, onLoginSuccess }: LoginPageProps): Re
 
       <div className="aurora-card w-full max-w-md overflow-hidden rounded-2xl shadow-xl">
         <div className="aurora-banner px-6 py-6 text-center text-white">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-white shadow-md backdrop-blur-sm">
-            <Store className="h-7 w-7" />
+          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-white/20 text-white shadow-md backdrop-blur-sm">
+            {storeSettings?.logoData ? (
+              <img
+                src={storeSettings.logoData}
+                alt="Logo Toko"
+                className="h-full w-full bg-white/90 object-contain p-1"
+              />
+            ) : (
+              <Store className="h-7 w-7" />
+            )}
           </div>
-          <h1 className="text-xl font-bold">{storeSettings?.storeName || 'KasirLokal POS'}</h1>
+          <h1 className="text-xl font-bold">{storeSettings?.storeName || 'JongkoPOS'}</h1>
           {storeSettings?.address ? (
             <p className="mt-1 text-xs text-white/85">{storeSettings.address}</p>
           ) : (
-            <p className="mt-1 text-xs text-white/85">Masuk ke Aplikasi Kasir Lokal</p>
+            <p className="mt-1 text-xs text-white/85">JongkoPOS &bull; Aplikasi Kasir Lokal</p>
           )}
         </div>
 

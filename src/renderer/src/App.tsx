@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Loader2, XCircle } from 'lucide-react'
 import type { AuthSessionResult, SafeUser, StoreSettings } from '../../shared/types'
 import { LoginPage } from './components/LoginPage'
 import { MainLayout } from './components/MainLayout'
 import { SetupWizardPage } from './components/SetupWizardPage'
+import { SplashScreen } from './components/SplashScreen'
 import { getErrorMessage } from './utils/ipcError'
 
 function App(): React.JSX.Element {
+  const [showSplash, setShowSplash] = useState(true)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [needsSetup, setNeedsSetup] = useState(false)
@@ -39,6 +41,10 @@ function App(): React.JSX.Element {
     }
   }, [])
 
+  const handleSplashFinished = useCallback((): void => {
+    setShowSplash(false)
+  }, [])
+
   const handleAuthSuccess = (result: AuthSessionResult): void => {
     setNeedsSetup(false)
     setCurrentUser(result.user)
@@ -50,11 +56,15 @@ function App(): React.JSX.Element {
     setCurrentUser(null)
   }
 
+  if (showSplash) {
+    return <SplashScreen isReady={!loading} onFinished={handleSplashFinished} />
+  }
+
   if (loading) {
     return (
       <div className="aurora-bg flex min-h-screen flex-col items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
         <Loader2 className="h-8 w-8 animate-spin text-teal-600 dark:text-cyan-400" />
-        <p className="text-sm font-medium">Memuat KasirLokal POS...</p>
+        <p className="text-sm font-medium">Memuat JongkoPOS...</p>
       </div>
     )
   }

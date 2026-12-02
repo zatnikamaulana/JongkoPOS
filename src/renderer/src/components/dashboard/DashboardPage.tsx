@@ -96,7 +96,7 @@ export function DashboardPage({
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Dasbor Utama</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            {storeSettings?.storeName || 'KasirLokal POS'} &bull; Ringkasan operasional hari ini
+            {storeSettings?.storeName || 'JongkoPOS'} &bull; Ringkasan operasional hari ini
           </p>
         </div>
 

@@ -48,6 +48,10 @@ export function buildReceiptHtml(
   const is80 = store.paperWidth === '80mm'
   const pageWidth = is80 ? '80mm' : '58mm'
   const fontSize = is80 ? '12px' : '11px'
+  const hasSafeLogo =
+    Boolean(store.showLogoOnReceipt) &&
+    Boolean(store.logoData) &&
+    /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(store.logoData ?? '')
 
   const itemRowsHtml = tx.items
     .map(
@@ -97,6 +101,15 @@ export function buildReceiptHtml(
       text-transform: uppercase;
       margin-bottom: 2px;
     }
+    .store-logo {
+      display: block;
+      margin: 0 auto 4px;
+      max-height: 55px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(160%);
+    }
     .muted { font-size: ${is80 ? '11px' : '10px'}; }
     .banner {
       border: 1px dashed #000;
@@ -142,7 +155,8 @@ export function buildReceiptHtml(
 </head>
 <body>
   <div class="center">
-    <div class="store-name">${escapeHtml(store.storeName || 'KasirLokal POS')}</div>
+    ${hasSafeLogo ? `<img class="store-logo" src="${store.logoData}" alt="Logo Toko" />` : ''}
+    <div class="store-name">${escapeHtml(store.storeName || 'JongkoPOS')}</div>
     ${store.address ? `<div class="muted">${escapeHtml(store.address)}</div>` : ''}
     ${store.phone ? `<div class="muted">Telp: ${escapeHtml(store.phone)}</div>` : ''}
   </div>
@@ -325,7 +339,12 @@ export async function testPrintReceipt(
     paperWidth:
       draftSettings?.paperWidth === '80mm' || draftSettings?.paperWidth === '58mm'
         ? draftSettings.paperWidth
-        : saved.paperWidth
+        : saved.paperWidth,
+    logoData: draftSettings?.logoData !== undefined ? draftSettings.logoData : saved.logoData,
+    showLogoOnReceipt:
+      draftSettings?.showLogoOnReceipt !== undefined
+        ? draftSettings.showLogoOnReceipt
+        : saved.showLogoOnReceipt
   }
 
   const sampleTx: TransactionDetail = {

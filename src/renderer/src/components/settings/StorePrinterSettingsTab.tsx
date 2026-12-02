@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CheckCircle2, Printer, RefreshCw, Save, Store } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { CheckCircle2, ImagePlus, Printer, RefreshCw, Save, Store, Trash2 } from 'lucide-react'
 import type {
   PrinterInfo,
   SafeUser,
   StoreSettings,
   TransactionDetail
 } from '../../../../shared/types'
+import { resizeLogoFileToDataUrl } from '../../utils/imageResize'
 import { getErrorMessage } from '../../utils/ipcError'
 import { ReceiptPreview } from '../ReceiptPreview'
 
@@ -25,14 +26,19 @@ export function StorePrinterSettingsTab({
   const [paperWidth, setPaperWidth] = useState<'58mm' | '80mm'>('58mm')
   const [printerName, setPrinterName] = useState('')
   const [autoPrint, setAutoPrint] = useState(false)
+  const [logoData, setLogoData] = useState<string | null>(null)
+  const [showLogoOnReceipt, setShowLogoOnReceipt] = useState(true)
 
   const [printers, setPrinters] = useState<PrinterInfo[]>([])
   const [loading, setLoading] = useState(true)
   const [refreshingPrinters, setRefreshingPrinters] = useState(false)
+  const [processingLogo, setProcessingLogo] = useState(false)
   const [saving, setSaving] = useState(false)
   const [testingPrint, setTestingPrint] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [feedback, setFeedback] = useState<string | null>(null)
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
 
   const loadPrinters = useCallback(async (): Promise<void> => {
     setRefreshingPrinters(true)
@@ -59,6 +65,8 @@ export function StorePrinterSettingsTab({
         setPaperWidth(settings.paperWidth)
         setPrinterName(settings.printerName)
         setAutoPrint(settings.autoPrint)
+        setLogoData(settings.logoData)
+        setShowLogoOnReceipt(settings.showLogoOnReceipt)
         setPrinters(printerList)
         setError(null)
       })
@@ -123,6 +131,25 @@ export function StorePrinterSettingsTab({
     [currentUser.fullName, currentUser.id]
   )
 
+  const handleLogoFileChange = async (e: React.ChangeEvent<HTMLInputElement>): Promise<void> => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+
+    setError(null)
+    setFeedback(null)
+    setProcessingLogo(true)
+    try {
+      const resized = await resizeLogoFileToDataUrl(file)
+      setLogoData(resized)
+      setFeedback('Logo berhasil diproses. Klik "Simpan Pengaturan" untuk menerapkan.')
+    } catch (err) {
+      setError(getErrorMessage(err, 'Gagal memproses file logo.'))
+    } finally {
+      setProcessingLogo(false)
+    }
+  }
+
   const handleSave = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault()
     setError(null)
@@ -142,10 +169,12 @@ export function StorePrinterSettingsTab({
         receiptFooter,
         printerName,
         paperWidth,
-        autoPrint
+        autoPrint,
+        logoData,
+        showLogoOnReceipt
       })
       onStoreSettingsUpdated(updated)
-      setFeedback('Pengaturan toko dan printer berhasil disimpan.')
+      setFeedback('Pengaturan toko, logo, dan printer berhasil disimpan.')
     } catch (err) {
       setError(getErrorMessage(err, 'Gagal menyimpan pengaturan toko.'))
     } finally {
@@ -164,7 +193,9 @@ export function StorePrinterSettingsTab({
         phone,
         receiptFooter,
         printerName,
-        paperWidth
+        paperWidth,
+        logoData,
+        showLogoOnReceipt
       })
       setFeedback('Perintah Tes Cetak Struk berhasil dikirim ke printer.')
     } catch (err) {
@@ -205,8 +236,79 @@ export function StorePrinterSettingsTab({
           <div className="flex items-center gap-2 border-b border-slate-200/80 pb-3 dark:border-slate-700/60">
             <Store className="h-5 w-5 text-teal-600 dark:text-cyan-400" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Identitas Toko &amp; Printer
+              Identitas Toko, Logo &amp; Printer
             </h2>
+          </div>
+
+          {/* Upload Logo Toko */}
+          <div className="space-y-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-700/60 dark:bg-slate-800/50">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+                  {logoData ? (
+                    <img
+                      src={logoData}
+                      alt="Logo Toko"
+                      className="h-full w-full object-contain p-1"
+                    />
+                  ) : (
+                    <Store className="h-7 w-7 text-slate-400" />
+                  )}
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                    Logo Perusahaan / Toko
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    PNG, JPG, atau WEBP. Otomatis di-resize (&le;320px, &lt;300KB) agar ringan &amp;
+                    ikut tersimpan saat backup.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={(e) => void handleLogoFileChange(e)}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  disabled={processingLogo}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                >
+                  <ImagePlus className="h-4 w-4 text-teal-600 dark:text-cyan-400" />
+                  {processingLogo ? 'Memproses...' : 'Pilih Logo'}
+                </button>
+
+                {logoData && (
+                  <button
+                    type="button"
+                    onClick={() => setLogoData(null)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-300 dark:hover:bg-red-950"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Hapus Logo
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <label className="flex cursor-pointer items-center justify-between border-t border-slate-200/80 pt-3 dark:border-slate-700/60">
+              <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                Tampilkan Logo di Struk Thermal (otomatis hitam-putih kontras tinggi)
+              </span>
+              <input
+                type="checkbox"
+                checked={showLogoOnReceipt}
+                onChange={(e) => setShowLogoOnReceipt(e.target.checked)}
+                className="h-4.5 w-4.5 cursor-pointer accent-teal-600"
+              />
+            </label>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -359,7 +461,7 @@ export function StorePrinterSettingsTab({
               Pratinjau Struk ({paperWidth})
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Tampilan langsung kop, rincian item, dan catatan kaki struk.
+              Tampilan langsung logo, kop, rincian item, dan catatan kaki struk.
             </p>
           </div>
 
@@ -370,7 +472,9 @@ export function StorePrinterSettingsTab({
                 address,
                 phone,
                 receiptFooter,
-                paperWidth
+                paperWidth,
+                logoData,
+                showLogoOnReceipt
               }}
               transaction={sampleTransaction}
             />

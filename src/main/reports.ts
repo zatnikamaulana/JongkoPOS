@@ -475,6 +475,9 @@ function formatRp(amount: number): string {
 }
 
 function buildSalesReportPdfHtml(report: SalesReport, store: StoreSettings): string {
+  const hasSafeLogo =
+    Boolean(store.logoData) &&
+    /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(store.logoData ?? '')
   const paymentRows =
     report.byPaymentMethod.length === 0
       ? '<tr><td colspan="4" class="empty">Tidak ada transaksi pada periode ini.</td></tr>'
@@ -529,6 +532,18 @@ function buildSalesReportPdfHtml(report: SalesReport, store: StoreSettings): str
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
+      gap: 16px;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .store-logo {
+      max-height: 48px;
+      max-width: 110px;
+      width: auto;
+      object-fit: contain;
     }
     .store-name { font-size: 18px; font-weight: 700; }
     .store-meta { font-size: 10px; color: #475569; }
@@ -584,10 +599,13 @@ function buildSalesReportPdfHtml(report: SalesReport, store: StoreSettings): str
 </head>
 <body>
   <div class="header">
-    <div>
-      <div class="store-name">${escapeHtml(store.storeName || 'KasirLokal POS')}</div>
-      ${store.address ? `<div class="store-meta">${escapeHtml(store.address)}</div>` : ''}
-      ${store.phone ? `<div class="store-meta">Telp: ${escapeHtml(store.phone)}</div>` : ''}
+    <div class="header-brand">
+      ${hasSafeLogo ? `<img class="store-logo" src="${store.logoData}" alt="Logo Toko" />` : ''}
+      <div>
+        <div class="store-name">${escapeHtml(store.storeName || 'JongkoPOS')}</div>
+        ${store.address ? `<div class="store-meta">${escapeHtml(store.address)}</div>` : ''}
+        ${store.phone ? `<div class="store-meta">Telp: ${escapeHtml(store.phone)}</div>` : ''}
+      </div>
     </div>
     <div class="report-title">
       <h1>Laporan Penjualan &amp; Laba Rugi</h1>
@@ -650,7 +668,7 @@ function buildSalesReportPdfHtml(report: SalesReport, store: StoreSettings): str
     <tbody>${dailyRows}</tbody>
   </table>
 
-  <div class="footer">Dicetak dari KasirLokal POS pada ${escapeHtml(new Date().toLocaleString('id-ID'))}</div>
+  <div class="footer">Dicetak dari JongkoPOS pada ${escapeHtml(new Date().toLocaleString('id-ID'))}</div>
 </body>
 </html>`
 }

@@ -18,6 +18,8 @@ export interface StoreSettings {
   printerName: string
   paperWidth: '58mm' | '80mm'
   autoPrint: boolean
+  logoData: string | null
+  showLogoOnReceipt: boolean
 }
 
 export interface UpdateStoreSettingsPayload {
@@ -28,6 +30,8 @@ export interface UpdateStoreSettingsPayload {
   printerName: string
   paperWidth: '58mm' | '80mm'
   autoPrint: boolean
+  logoData: string | null
+  showLogoOnReceipt: boolean
 }
 
 export interface PrinterInfo {

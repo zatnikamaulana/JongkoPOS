@@ -152,11 +152,13 @@ export function PaymentModal({
   }
 
   const previewStore = storeSettings ?? {
-    storeName: 'KasirLokal POS',
+    storeName: 'JongkoPOS',
     address: '',
     phone: '',
     receiptFooter: 'Terima kasih telah berbelanja!',
-    paperWidth: '58mm' as const
+    paperWidth: '58mm' as const,
+    logoData: null,
+    showLogoOnReceipt: true
   }
 
   if (completedTx) {

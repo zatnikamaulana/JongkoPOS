@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="jp-aurora" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="52%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="jp-shine" x1="20" y1="16" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#jp-aurora)" />
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#jp-shine)" />
+
+  <!-- Storefront Roof / Awning -->
+  <path
+    d="M32 45C32 41.6863 34.6863 39 38 39H90C93.3137 39 96 41.6863 96 45V51C96 55.4183 92.4183 59 88 59C84.89 59 82.194 57.229 80.869 54.642C79.544 57.229 76.848 59 73.738 59C70.628 59 67.932 57.229 66.607 54.642C65.282 57.229 62.586 59 59.476 59C56.366 59 53.67 57.229 52.345 54.642C51.02 57.229 48.324 59 45.214 59H40C35.5817 59 32 55.4183 32 51V45Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Store Body / Receipt Frame -->
+  <path
+    d="M40 65H88V88C88 91.3137 85.3137 94 82 94H46C42.6863 94 40 91.3137 40 88V65Z"
+    fill="#FFFFFF"
+    fill-opacity="0.95"
+  />
+
+  <!-- POS Receipt Accent Lines -->
+  <rect x="49" y="72" width="18" height="4.5" rx="2.25" fill="#0D9488" />
+  <rect x="49" y="81" width="30" height="4.5" rx="2.25" fill="#06B6D4" fill-opacity="0.7" />
+  <circle cx="76" cy="74.25" r="3.25" fill="#7C3AED" />
+</svg>

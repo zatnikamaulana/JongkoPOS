@@ -40,6 +40,8 @@ function initializeSchema(db: Database.Database): void {
       printer_name TEXT NOT NULL DEFAULT '',
       paper_width TEXT NOT NULL DEFAULT '58mm' CHECK (paper_width IN ('58mm', '80mm')),
       auto_print INTEGER NOT NULL DEFAULT 0 CHECK (auto_print IN (0, 1)),
+      logo_data TEXT,
+      show_logo_on_receipt INTEGER NOT NULL DEFAULT 1 CHECK (show_logo_on_receipt IN (0, 1)),
       last_manual_backup_at TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
@@ -187,6 +189,12 @@ function initializeSchema(db: Database.Database): void {
   }
   if (!storeColNames.has('last_manual_backup_at')) {
     db.exec('ALTER TABLE store_settings ADD COLUMN last_manual_backup_at TEXT')
+  }
+  if (!storeColNames.has('logo_data')) {
+    db.exec('ALTER TABLE store_settings ADD COLUMN logo_data TEXT')
+  }
+  if (!storeColNames.has('show_logo_on_receipt')) {
+    db.exec('ALTER TABLE store_settings ADD COLUMN show_logo_on_receipt INTEGER NOT NULL DEFAULT 1')
   }
 }
 

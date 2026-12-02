@@ -2,7 +2,16 @@ import type { StoreSettings, TransactionDetail } from '../../../shared/types'
 import { formatDateTime } from '../utils/format'
 
 interface ReceiptPreviewProps {
-  store: Pick<StoreSettings, 'storeName' | 'address' | 'phone' | 'receiptFooter' | 'paperWidth'>
+  store: Pick<
+    StoreSettings,
+    | 'storeName'
+    | 'address'
+    | 'phone'
+    | 'receiptFooter'
+    | 'paperWidth'
+    | 'logoData'
+    | 'showLogoOnReceipt'
+  >
   transaction: TransactionDetail
   isCopy?: boolean
 }
@@ -18,6 +27,7 @@ export function ReceiptPreview({
   isCopy = false
 }: ReceiptPreviewProps): React.JSX.Element {
   const is80 = store.paperWidth === '80mm'
+  const showLogo = Boolean(store.showLogoOnReceipt) && Boolean(store.logoData)
 
   return (
     <div
@@ -26,8 +36,16 @@ export function ReceiptPreview({
       } leading-snug`}
     >
       <div className="text-center">
+        {showLogo && store.logoData && (
+          <img
+            src={store.logoData}
+            alt="Logo Toko"
+            className="mx-auto mb-1.5 max-h-[55px] w-auto max-w-full object-contain"
+            style={{ filter: 'grayscale(100%) contrast(160%)' }}
+          />
+        )}
         <p className={`${is80 ? 'text-[14px]' : 'text-[13px]'} font-bold uppercase`}>
-          {store.storeName.trim() || 'KasirLokal POS'}
+          {store.storeName.trim() || 'JongkoPOS'}
         </p>
         {store.address.trim() && (
           <p className="mt-0.5 text-[10px] text-neutral-700">{store.address}</p>

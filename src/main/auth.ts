@@ -34,6 +34,8 @@ interface StoreSettingsRow {
   printer_name: string
   paper_width: '58mm' | '80mm'
   auto_print: number
+  logo_data: string | null
+  show_logo_on_receipt: number
 }
 
 let activeSessionUser: SafeUser | null = null
@@ -89,7 +91,9 @@ function mapStoreSettingsRow(row: StoreSettingsRow | undefined): StoreSettings |
     receiptFooter: row.receipt_footer,
     printerName: row.printer_name,
     paperWidth: row.paper_width === '80mm' ? '80mm' : '58mm',
-    autoPrint: row.auto_print === 1
+    autoPrint: row.auto_print === 1,
+    logoData: row.logo_data ?? null,
+    showLogoOnReceipt: row.show_logo_on_receipt !== 0
   }
 }
 
@@ -97,7 +101,7 @@ function getStoreSettingsInternal(): StoreSettings | null {
   const db = getDatabase()
   const row = db
     .prepare(
-      `SELECT id, store_name, address, phone, receipt_footer, printer_name, paper_width, auto_print
+      `SELECT id, store_name, address, phone, receipt_footer, printer_name, paper_width, auto_print, logo_data, show_logo_on_receipt
        FROM store_settings WHERE id = 1`
     )
     .get() as StoreSettingsRow | undefined

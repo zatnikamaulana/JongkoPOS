@@ -65,3 +65,31 @@
 .aurora-input {
   @apply border border-slate-300/90 bg-white/90 text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800/85 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-cyan-400 dark:focus:ring-cyan-400/20;
 }
+
+@keyframes splash-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splash-bar-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-splash-in {
+  animation: splash-logo-in 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-splash-bar {
+  animation: splash-bar-sweep 1.25s ease-in-out infinite;
+}

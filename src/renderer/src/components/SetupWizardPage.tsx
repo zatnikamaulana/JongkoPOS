@@ -77,10 +77,9 @@ export function SetupWizardPage({ onComplete }: SetupWizardPageProps): React.JSX
               <Store className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold">Pengaturan Awal Toko</h1>
+              <h1 className="text-xl font-bold">Pengaturan Awal Toko — JongkoPOS</h1>
               <p className="text-sm text-white/85">
-                Selamat datang di KasirLokal POS. Lengkapi identitas toko dan buat akun Admin
-                pertama.
+                Selamat datang di JongkoPOS. Lengkapi identitas toko dan buat akun Admin pertama.
               </p>
             </div>
           </div>
