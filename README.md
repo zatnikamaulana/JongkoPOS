@@ -1,6 +1,6 @@
-# kasir-lokal
+# Jongko-POS
 
-An Electron application with React and TypeScript
+Aplikasi kasir desktop lokal (Point of Sale) berbasis Electron, React, TypeScript, dan SQLite.
 
 ## Recommended IDE Setup
 

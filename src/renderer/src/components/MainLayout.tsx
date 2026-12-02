@@ -8,10 +8,10 @@ import {
   Package,
   Settings,
   ShoppingCart,
-  Store,
   type LucideIcon
 } from 'lucide-react'
 import type { ActiveShiftSummary, SafeUser, StoreSettings } from '../../../shared/types'
+import jongkoPosLogo from '../assets/jongkopos-logo.jpeg'
 import { ModulePlaceholder } from './ModulePlaceholder'
 import { SettingsPage, type SettingsTab } from './SettingsPage'
 import { ProductsPage } from './products/ProductsPage'
@@ -142,15 +142,25 @@ export function MainLayout({
       <aside className="flex w-64 shrink-0 flex-col border-r border-slate-200/80 bg-white/80 text-slate-800 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/75 dark:text-slate-100">
         <div className="border-b border-slate-200/80 px-5 py-5 dark:border-slate-800/80">
           <div className="flex items-center gap-3">
-            <div className="aurora-btn flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl">
+            <div
+              className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl p-0.5 shadow-sm ring-1 ring-slate-900/10 dark:ring-white/15 ${
+                storeSettings?.logoData ? 'bg-white' : 'bg-[#142338]'
+              }`}
+            >
               {storeSettings?.logoData ? (
                 <img
                   src={storeSettings.logoData}
-                  alt="Logo Toko"
-                  className="h-full w-full bg-white object-contain p-0.5"
+                  alt="Logo Perusahaan"
+                  className="h-full w-full rounded-lg object-contain"
+                  draggable={false}
                 />
               ) : (
-                <Store className="h-5 w-5" />
+                <img
+                  src={jongkoPosLogo}
+                  alt="Logo JongkoPOS"
+                  className="h-full w-full rounded-lg object-contain"
+                  draggable={false}
+                />
               )}
             </div>
             <div className="min-w-0">

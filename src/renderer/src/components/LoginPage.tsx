@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Eye, EyeOff, KeyRound, LogIn, Store, User } from 'lucide-react'
+import { Eye, EyeOff, KeyRound, LogIn, User } from 'lucide-react'
 import type { AuthSessionResult, StoreSettings } from '../../../shared/types'
+import jongkoPosLogo from '../assets/jongkopos-logo.jpeg'
 import { getErrorMessage } from '../utils/ipcError'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -43,17 +44,14 @@ export function LoginPage({ storeSettings, onLoginSuccess }: LoginPageProps): Re
       </div>
 
       <div className="aurora-card w-full max-w-md overflow-hidden rounded-2xl shadow-xl">
-        <div className="aurora-banner px-6 py-6 text-center text-white">
-          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-white/20 text-white shadow-md backdrop-blur-sm">
-            {storeSettings?.logoData ? (
-              <img
-                src={storeSettings.logoData}
-                alt="Logo Toko"
-                className="h-full w-full bg-white/90 object-contain p-1"
-              />
-            ) : (
-              <Store className="h-7 w-7" />
-            )}
+        <div className="aurora-banner px-6 py-5 text-center text-white">
+          <div className="mx-auto mb-3 inline-flex items-center justify-center overflow-hidden rounded-2xl bg-[#142338] p-2 shadow-lg ring-1 ring-white/15">
+            <img
+              src={jongkoPosLogo}
+              alt="Logo JongkoPOS"
+              className="h-24 w-24 rounded-xl object-contain"
+              draggable={false}
+            />
           </div>
           <h1 className="text-xl font-bold">{storeSettings?.storeName || 'JongkoPOS'}</h1>
           {storeSettings?.address ? (

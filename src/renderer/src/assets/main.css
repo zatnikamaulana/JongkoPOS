@@ -69,11 +69,23 @@
 @keyframes splash-logo-in {
   0% {
     opacity: 0;
-    transform: scale(0.86) translateY(8px);
+    transform: scale(0.9) translateY(6px);
   }
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splash-golden-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
   }
 }
 
@@ -82,14 +94,18 @@
     transform: translateX(-100%);
   }
   100% {
-    transform: translateX(220%);
+    transform: translateX(240%);
   }
 }
 
 .animate-splash-in {
-  animation: splash-logo-in 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splash-logo-in 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-golden-glow {
+  animation: splash-golden-glow 2.6s ease-in-out infinite;
 }
 
 .animate-splash-bar {
-  animation: splash-bar-sweep 1.25s ease-in-out infinite;
+  animation: splash-bar-sweep 1.3s ease-in-out infinite;
 }

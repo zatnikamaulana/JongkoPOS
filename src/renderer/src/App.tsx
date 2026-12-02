@@ -56,48 +56,53 @@ function App(): React.JSX.Element {
     setCurrentUser(null)
   }
 
-  if (showSplash) {
-    return <SplashScreen isReady={!loading} onFinished={handleSplashFinished} />
-  }
+  const renderContent = (): React.JSX.Element => {
+    if (loading) {
+      return (
+        <div className="aurora-bg flex min-h-screen flex-col items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
+          <Loader2 className="h-8 w-8 animate-spin text-teal-600 dark:text-cyan-400" />
+          <p className="text-sm font-medium">Memuat JongkoPOS...</p>
+        </div>
+      )
+    }
 
-  if (loading) {
-    return (
-      <div className="aurora-bg flex min-h-screen flex-col items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
-        <Loader2 className="h-8 w-8 animate-spin text-teal-600 dark:text-cyan-400" />
-        <p className="text-sm font-medium">Memuat JongkoPOS...</p>
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="aurora-bg flex min-h-screen items-center justify-center p-6">
-        <div className="aurora-card flex max-w-md items-start gap-3 rounded-2xl p-6 text-red-800 dark:text-red-300">
-          <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-600 dark:text-red-400" />
-          <div>
-            <h1 className="font-bold">Gagal Membuka Aplikasi</h1>
-            <p className="mt-1 text-sm text-red-700 dark:text-red-300/90">{error}</p>
+    if (error) {
+      return (
+        <div className="aurora-bg flex min-h-screen items-center justify-center p-6">
+          <div className="aurora-card flex max-w-md items-start gap-3 rounded-2xl p-6 text-red-800 dark:text-red-300">
+            <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-600 dark:text-red-400" />
+            <div>
+              <h1 className="font-bold">Gagal Membuka Aplikasi</h1>
+              <p className="mt-1 text-sm text-red-700 dark:text-red-300/90">{error}</p>
+            </div>
           </div>
         </div>
-      </div>
+      )
+    }
+
+    if (needsSetup) {
+      return <SetupWizardPage onComplete={handleAuthSuccess} />
+    }
+
+    if (!currentUser) {
+      return <LoginPage storeSettings={storeSettings} onLoginSuccess={handleAuthSuccess} />
+    }
+
+    return (
+      <MainLayout
+        currentUser={currentUser}
+        storeSettings={storeSettings}
+        onStoreSettingsUpdated={setStoreSettings}
+        onLogout={handleLogout}
+      />
     )
-  }
-
-  if (needsSetup) {
-    return <SetupWizardPage onComplete={handleAuthSuccess} />
-  }
-
-  if (!currentUser) {
-    return <LoginPage storeSettings={storeSettings} onLoginSuccess={handleAuthSuccess} />
   }
 
   return (
-    <MainLayout
-      currentUser={currentUser}
-      storeSettings={storeSettings}
-      onStoreSettingsUpdated={setStoreSettings}
-      onLogout={handleLogout}
-    />
+    <>
+      {!loading && renderContent()}
+      {showSplash && <SplashScreen isReady={!loading} onFinished={handleSplashFinished} />}
+    </>
   )
 }
 

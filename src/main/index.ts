@@ -276,24 +276,46 @@ function registerIpcHandlers(): void {
   })
 }
 
+let mainWindow: BrowserWindow | null = null
+const gotTheLock = app.requestSingleInstanceLock()
+
+if (!gotTheLock) {
+  app.quit()
+} else {
+  app.on('second-instance', () => {
+    if (mainWindow) {
+      if (mainWindow.isMinimized()) {
+        mainWindow.restore()
+      }
+      mainWindow.focus()
+    }
+  })
+}
+
 function createWindow(): void {
-  const mainWindow = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 1280,
     height: 760,
     minWidth: 1024,
     minHeight: 680,
     show: false,
+    backgroundColor: '#0D1B2E',
     autoHideMenuBar: true,
     title: 'JongkoPOS',
-    ...(process.platform === 'linux' ? { icon } : {}),
+    ...(process.platform === 'linux' || process.platform === 'win32' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
-      sandbox: false
+      sandbox: false,
+      devTools: is.dev
     }
   })
 
   mainWindow.on('ready-to-show', () => {
-    mainWindow.show()
+    mainWindow?.show()
+  })
+
+  mainWindow.on('closed', () => {
+    mainWindow = null
   })
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
@@ -308,26 +330,32 @@ function createWindow(): void {
   }
 }
 
-app.whenReady().then(() => {
-  electronApp.setAppUserModelId('com.kasirlokal.pos')
+if (gotTheLock) {
+  app.whenReady().then(() => {
+    electronApp.setAppUserModelId('com.kasirlokal.pos')
 
-  app.on('browser-window-created', (_, window) => {
-    optimizer.watchWindowShortcuts(window)
+    app.on('browser-window-created', (_, window) => {
+      optimizer.watchWindowShortcuts(window)
+    })
+
+    initDatabase()
+    registerIpcHandlers()
+    createWindow()
+
+    app.on('activate', function () {
+      if (BrowserWindow.getAllWindows().length === 0) createWindow()
+    })
   })
-
-  initDatabase()
-  registerIpcHandlers()
-  createWindow()
-
-  app.on('activate', function () {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow()
-  })
-})
+}
 
 let isBackingUpOnQuit = false
 let quitBackupDone = false
 
 app.on('before-quit', (event) => {
+  if (!gotTheLock) {
+    return
+  }
+
   if (quitBackupDone) {
     closeDb()
     return

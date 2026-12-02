@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import jongkoPosLogo from '../assets/jongkopos-logo.svg'
+import jongkoPosLogo from '../assets/jongkopos-logo.jpeg'
 
 interface SplashScreenProps {
   isReady: boolean
   onFinished: () => void
 }
 
-const MIN_SPLASH_MS = 1800
-const FADE_OUT_MS = 420
+const MIN_SPLASH_MS = 2000
+const FADE_OUT_MS = 500
 
 export function SplashScreen({ isReady, onFinished }: SplashScreenProps): React.JSX.Element {
   const [minElapsed, setMinElapsed] = useState(false)
@@ -26,11 +26,11 @@ export function SplashScreen({ isReady, onFinished }: SplashScreenProps): React.
 
     const fadeTimer = window.setTimeout(() => {
       setFadingOut(true)
-    }, 20)
+    }, 16)
 
     const doneTimer = window.setTimeout(() => {
       onFinished()
-    }, FADE_OUT_MS + 20)
+    }, FADE_OUT_MS + 16)
 
     return () => {
       window.clearTimeout(fadeTimer)
@@ -40,29 +40,49 @@ export function SplashScreen({ isReady, onFinished }: SplashScreenProps): React.
 
   return (
     <div
-      className={`aurora-bg fixed inset-0 z-50 flex flex-col items-center justify-center p-6 transition-all duration-400 ${
-        fadingOut ? 'pointer-events-none scale-95 opacity-0' : 'scale-100 opacity-100'
+      style={{
+        backgroundColor: '#0D1B2E',
+        backgroundImage:
+          'radial-gradient(circle at 50% 45%, #142338 0%, #142338 220px, #0D1B2E 85%)'
+      }}
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center p-6 transition-opacity duration-500 ease-out ${
+        fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
       <div className="animate-splash-in flex flex-col items-center text-center">
-        <div className="relative mb-5">
-          <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-emerald-400/35 via-cyan-400/35 to-violet-500/35 blur-xl animate-pulse" />
+        <div className="relative flex items-center justify-center">
+          <div
+            className="animate-golden-glow pointer-events-none absolute -inset-6 rounded-full blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(249, 115, 22, 0.14) 48%, transparent 75%)'
+            }}
+          />
           <img
             src={jongkoPosLogo}
             alt="Logo JongkoPOS"
-            className="relative h-24 w-24 rounded-2xl shadow-xl shadow-teal-500/20"
+            style={{
+              maskImage: 'radial-gradient(ellipse 98% 98% at 50% 50%, #000 78%, transparent 100%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 98% 98% at 50% 50%, #000 78%, transparent 100%)'
+            }}
+            className="relative h-auto w-64 select-none md:w-72"
+            draggable={false}
           />
         </div>
 
-        <h1 className="bg-gradient-to-r from-emerald-600 via-teal-600 to-violet-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent dark:from-emerald-400 dark:via-cyan-400 dark:to-violet-400">
-          JongkoPOS
-        </h1>
-        <p className="mt-1.5 text-sm font-medium text-slate-600 dark:text-slate-300">
-          Aplikasi Kasir Desktop Lokal
-        </p>
-
-        <div className="mt-7 h-1.5 w-48 overflow-hidden rounded-full bg-slate-200/90 dark:bg-slate-800">
-          <div className="animate-splash-bar h-full w-20 rounded-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500" />
+        <div className="mt-6 w-52 sm:w-56">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90 ring-1 ring-white/5">
+            <div
+              className="animate-splash-bar h-full w-24 rounded-full"
+              style={{
+                background: 'linear-gradient(90deg, #F59E0B 0%, #FBBF24 50%, #F97316 100%)'
+              }}
+            />
+          </div>
+          <p className="mt-3 text-xs font-medium tracking-wide text-slate-300/85">
+            {isReady && minElapsed ? 'Membuka aplikasi...' : 'Menyiapkan database lokal...'}
+          </p>
         </div>
       </div>
     </div>

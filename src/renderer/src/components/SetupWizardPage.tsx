@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Building2, Eye, EyeOff, Lock, ShieldCheck, Store, UserCheck } from 'lucide-react'
+import { Building2, Eye, EyeOff, Lock, ShieldCheck, UserCheck } from 'lucide-react'
 import type { AuthSessionResult } from '../../../shared/types'
+import jongkoPosLogo from '../assets/jongkopos-logo.jpeg'
 import { getErrorMessage } from '../utils/ipcError'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -72,9 +73,14 @@ export function SetupWizardPage({ onComplete }: SetupWizardPageProps): React.JSX
 
       <div className="aurora-card w-full max-w-3xl overflow-hidden rounded-2xl shadow-xl">
         <div className="aurora-banner px-6 py-5 text-white md:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 text-white backdrop-blur-sm">
-              <Store className="h-6 w-6" />
+          <div className="flex items-center gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#142338] p-1.5 shadow-lg ring-1 ring-white/15">
+              <img
+                src={jongkoPosLogo}
+                alt="Logo JongkoPOS"
+                className="h-full w-full rounded-xl object-contain"
+                draggable={false}
+              />
             </div>
             <div>
               <h1 className="text-xl font-bold">Pengaturan Awal Toko — JongkoPOS</h1>
